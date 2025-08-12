@@ -3,7 +3,7 @@ import math
 from . import ast_core as core
 from .ast_core import ensure_expression, Literal, LiteralColour
 
-# MOTION
+# BEGIN MOTION
 
 class SetXYPos(core.Statement):
 	def __init__(self, x, y):
@@ -45,14 +45,14 @@ class GetDirection(core.Expression):
 
 # END MOTION
 
-# LOOKS
+# BEGIN LOOKS
 
 class SetCostume(core.Statement):
-	def __init__(self, costume):
-		if type(costume) is str:
-			costume = core.Costume(costume)
-		super().__init__("looks_switchcostumeto",
-			COSTUME=costume)
+    def __init__(self, costume):
+        if isinstance(costume, (str, int)):
+            costume = core.Costume(costume)
+        super().__init__("looks_switchcostumeto",
+            COSTUME=costume)
 
 class Say(core.Statement):
 	def __init__(self, msg):
@@ -99,7 +99,7 @@ class Hide(core.Statement):
 
 # END SOUND
 
-# EVENTS
+# BEGIN EVENTS
 
 class BroadcastAndWait(core.Statement):
 	def __init__(self, event):
@@ -175,6 +175,10 @@ class MouseY(core.Expression):
 		pass
 
 class CostumeNumber(core.Expression):
+	def __init__(self):
+		pass
+
+class CostumeName(core.Expression):
 	def __init__(self):
 		pass
 
