@@ -187,6 +187,14 @@ def serialise_expression(sprite, expression, parent, shadow=False):
 				"NUMBER_NAME": ["number", None]
 			},
 		}
+  	
+	elif type(expression) is ast.CostumeName:
+		out = {
+			"opcode": "looks_costumenumbername",
+   			"fields": {
+				"NUMBER_NAME": ["name", None]
+			},
+		}
 	
 	elif type(expression) is ast.Touching:
 		out = {
